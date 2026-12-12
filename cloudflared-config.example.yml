@@ -1,0 +1,10 @@
+# Example only: replace the tunnel UUID, credentials path, hostname, and token.
+# The exact callback path is public; all other paths return 404.
+tunnel: YOUR-TUNNEL-UUID
+credentials-file: C:\\Users\\YOUR-USER\\.cloudflared\\YOUR-TUNNEL-UUID.json
+
+ingress:
+  - hostname: mpesa-callback.yourdomain.co.ke
+    path: ^/api/daraja/callback/YOUR_LONG_RANDOM_TOKEN$
+    service: http://127.0.0.1:3000
+  - service: http_status:404
